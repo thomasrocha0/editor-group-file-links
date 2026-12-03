@@ -1,0 +1,79 @@
+{
+  "name": "editor-group-file-links",
+  "displayName": "Editor Group File Links",
+  "description": "Link files across editor groups. Opening a linked file opens the files linked to it in their own editor groups.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.138.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "editor-group-file-links.linkOpenedFiles",
+        "title": "Link Opened Files",
+        "category": "Editor Links"
+      },
+      {
+        "command": "editor-group-file-links.openLinkedFiles",
+        "title": "Open Linked Files",
+        "category": "Editor Links",
+        "icon": "$(link)"
+      },
+      {
+        "command": "editor-group-file-links.unlinkFile",
+        "title": "Unlink File",
+        "category": "Editor Links"
+      },
+      {
+        "command": "editor-group-file-links.unlinkAll",
+        "title": "Remove All Links",
+        "category": "Editor Links"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "editor-group-file-links.linkOpenedFiles",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l"
+      }
+    ],
+    "menus": {
+      "editor/title/context": [
+        {
+          "command": "editor-group-file-links.unlinkFile",
+          "when": "resourcePath in editorGroupFileLinks.linkedFiles",
+          "group": "1_editorGroupFileLinks"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.138.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
